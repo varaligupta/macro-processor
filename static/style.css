@@ -1,0 +1,175 @@
+body{
+margin:0;
+font-family:Inter,Arial;
+background:#0f172a;
+color:white;
+}
+
+.layout{
+display:flex;
+height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+width:220px;
+background:#020617;
+padding:20px;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.sidebar button{
+padding:10px;
+border:none;
+border-radius:8px;
+background:#2563eb;
+color:white;
+cursor:pointer;
+font-weight:600;
+transition:0.3s;
+}
+
+.sidebar button:hover{
+transform:scale(1.05);
+background:#1d4ed8;
+}
+
+
+/* MAIN */
+
+.main{
+flex:1;
+padding:20px;
+overflow:auto;
+}
+
+.workspace{
+display:flex;
+gap:30px;
+}
+
+/* CODE EDITOR */
+
+.CodeMirror{
+height:500px;
+width:520px;
+border-radius:10px;
+}
+
+
+/* RESULTS GRID */
+
+.results{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+flex:1;
+}
+
+
+/* CARD STYLE */
+
+.card{
+background:rgba(2,6,23,0.9);
+padding:18px;
+border-radius:14px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 15px 30px rgba(0,0,0,0.4);
+}
+
+.card h3{
+margin-top:0;
+font-size:18px;
+color:#38bdf8;
+}
+
+
+/* TABLE */
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:#1e293b;
+padding:8px;
+}
+
+td{
+padding:8px;
+border-bottom:1px solid #334155;
+}
+
+
+/* MDT scroll */
+
+.scroll{
+max-height:250px;
+overflow-y:auto;
+}
+
+
+/* PARAM STYLE */
+
+.param{
+color:#facc15;
+font-weight:600;
+}
+
+.value{
+color:#22c55e;
+}
+
+
+/* MACRO NAME */
+
+.macro{
+color:#60a5fa;
+font-weight:600;
+}
+
+
+/* EXPANDED CODE */
+
+.expanded-card{
+grid-column:span 2;
+}
+
+.expanded{
+background:#020617;
+padding:20px;
+border-radius:10px;
+color:#22c55e;
+font-family:monospace;
+font-size:14px;
+line-height:1.6;
+}
+
+
+/* LIGHT THEME */
+
+body.light{
+background:#f1f5f9;
+color:black;
+}
+
+body.light .card{
+background:white;
+}
+
+body.light .sidebar{
+background:#e2e8f0;
+}
+
+.macro-highlight{
+background:rgba(255,200,0,0.2);
+}

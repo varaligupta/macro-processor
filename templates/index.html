@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Macro Processor IDE</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2>⚙ Macro Processor</h2>
+
+<button onclick="runCode()">▶ Run</button>
+<button onclick="clearCode()">🗑 Clear</button>
+<button onclick="toggleTheme()">🌙 Theme</button>
+<button onclick="playAnimation()">▶ Expansion</button>
+
+<div class="footer">
+Built by <b>Varali Gupta</b>
+</div>
+
+</div>
+
+
+<!-- MAIN -->
+
+<div class="main">
+
+<h1>Macro Processor IDE</h1>
+
+<div class="workspace">
+
+<form method="POST" id="codeForm">
+
+<textarea id="editor" name="code">{{code}}</textarea>
+
+</form>
+
+
+<div class="results">
+
+{% if result %}
+
+<div class="card">
+<h3>MNT Table</h3>
+
+<table>
+<tr>
+<th>Macro Name</th>
+<th>MDT Index</th>
+</tr>
+
+{% for row in result.MNT %}
+<tr>
+<td>{{row.name}}</td>
+<td>{{row.mdt_index}}</td>
+</tr>
+{% endfor %}
+
+</table>
+</div>
+
+
+
+<div class="card">
+<h3>MDT Table</h3>
+
+<div class="scroll">
+
+<table>
+
+<tr>
+<th>Index</th>
+<th>Instruction</th>
+</tr>
+
+{% for line in result.MDT %}
+<tr>
+<td>{{loop.index0}}</td>
+<td>{{line}}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>ALA Pass 1</h3>
+
+<table>
+
+{% for macro,mapping in result.ALA_pass1.items() %}
+
+<tr>
+
+<td class="macro">{{macro}}</td>
+
+<td>
+
+{% for k,v in mapping.items() %}
+
+<span class="param">{{k}}</span>
+→
+<span class="value">{{v}}</span><br>
+
+{% endfor %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>ALA Pass 2</h3>
+
+<table>
+
+{% for call in result.ALA_pass2 %}
+
+<tr>
+
+<td class="macro">{{call.macro}}</td>
+
+<td>
+
+{% for k,v in call.mapping.items() %}
+
+<span class="param">{{k}}</span>
+→
+<span class="value">{{v}}</span><br>
+
+{% endfor %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+
+
+<div class="card expanded-card">
+
+<h3>Expanded Code</h3>
+
+<pre class="expanded">
+
+{% for line in result.expanded %}
+{{line}}
+{% endfor %}
+
+</pre>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/asm/asm.min.js"></script>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
